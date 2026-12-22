@@ -30,7 +30,7 @@
         <h1 class="text-lg md:text-xl font-black tracking-tight text-blue-950">NKC FOOD SERVICE</h1>
         <span class="text-orange-500 font-light text-xl">|</span>
         <span class="text-slate-700 font-bold text-lg md:text-xl tracking-wide">Intelligence</span>
-        <span class="text-[9px] font-extrabold bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded border border-slate-200">v2.5</span>
+        <span class="text-[9px] font-extrabold bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded border border-slate-200">v2.6</span>
       </div>
 
       <!-- PESTAÑAS Y FILTROS GLOBALES -->
@@ -92,77 +92,84 @@
     <!-- ==================== PESTAÑA 1: RESUMEN MULTIANUAL ==================== -->
     <main id="seccion-resumen" class="hidden flex-1 space-y-3.5">
       
-      <!-- 8 TARJETAS KPIS COMPACTAS: VENTAS (4) + VARIACIONES (2) + PPTO ACUMULADO (1) + PROYECCIÓN CIERRE (1) -->
+      <!-- 8 TARJETAS KPIS COMPACTAS: VENTAS (4) + 2026 VS 2025 (1) + MES ACTUAL VS PPTO (1) + PPTO ACUM & TOTAL (1) + PROYECCIÓN (1) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-        <div class="bg-white border-l-4 border-l-purple-600 border border-slate-200 px-2.5 py-2 rounded-xl shadow-xs">
+        <div class="bg-white border-l-4 border-l-purple-600 border border-slate-200 px-2.5 py-1.5 rounded-xl shadow-xs flex flex-col justify-center">
           <div class="flex items-center justify-between gap-1">
             <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">VENTAS 2023</p>
             <span id="badge-corte-23" class="text-[8px] font-bold text-purple-800 bg-purple-50 px-1 py-0.5 rounded truncate">1 Ene - Hoy</span>
           </div>
-          <h3 id="kpi-v2023" class="text-xs xl:text-sm font-black mt-0.5 text-slate-800 truncate">S/ 0.00</h3>
+          <h3 id="kpi-v2023" class="text-xs xl:text-[13px] font-black mt-0.5 text-slate-800 whitespace-nowrap">S/ 0.00</h3>
         </div>
 
-        <div class="bg-white border-l-4 border-l-emerald-600 border border-slate-200 px-2.5 py-2 rounded-xl shadow-xs">
+        <div class="bg-white border-l-4 border-l-emerald-600 border border-slate-200 px-2.5 py-1.5 rounded-xl shadow-xs flex flex-col justify-center">
           <div class="flex items-center justify-between gap-1">
             <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">VENTAS 2024</p>
             <span id="badge-corte-24" class="text-[8px] font-bold text-emerald-800 bg-emerald-50 px-1 py-0.5 rounded truncate">1 Ene - Hoy</span>
           </div>
-          <h3 id="kpi-v2024" class="text-xs xl:text-sm font-black mt-0.5 text-slate-800 truncate">S/ 0.00</h3>
+          <h3 id="kpi-v2024" class="text-xs xl:text-[13px] font-black mt-0.5 text-slate-800 whitespace-nowrap">S/ 0.00</h3>
         </div>
 
-        <div class="bg-white border-l-4 border-l-blue-900 border border-slate-200 px-2.5 py-2 rounded-xl shadow-xs">
+        <div class="bg-white border-l-4 border-l-blue-900 border border-slate-200 px-2.5 py-1.5 rounded-xl shadow-xs flex flex-col justify-center">
           <div class="flex items-center justify-between gap-1">
             <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">VENTAS 2025</p>
             <span id="badge-corte-25" class="text-[8px] font-bold text-blue-900 bg-blue-50 px-1 py-0.5 rounded truncate">1 Ene - Hoy</span>
           </div>
-          <h3 id="kpi-v2025" class="text-xs xl:text-sm font-black mt-0.5 text-slate-800 truncate">S/ 0.00</h3>
+          <h3 id="kpi-v2025" class="text-xs xl:text-[13px] font-black mt-0.5 text-slate-800 whitespace-nowrap">S/ 0.00</h3>
         </div>
 
-        <div class="bg-orange-50/50 border-l-4 border-l-orange-500 border border-orange-200 px-2.5 py-2 rounded-xl shadow-xs">
+        <div class="bg-orange-50/50 border-l-4 border-l-orange-500 border border-orange-200 px-2.5 py-1.5 rounded-xl shadow-xs flex flex-col justify-center">
           <div class="flex items-center justify-between gap-1">
             <p class="text-[9px] text-orange-900 font-black uppercase tracking-wider">VENTAS 2026</p>
             <span id="badge-corte-26" class="text-[8px] font-bold text-orange-800 bg-orange-100 px-1 py-0.5 rounded truncate">1 Ene - Hoy</span>
           </div>
-          <h3 id="kpi-v2026" class="text-xs xl:text-sm font-black mt-0.5 text-orange-700 truncate">S/ 0.00</h3>
+          <h3 id="kpi-v2026" class="text-xs xl:text-[13px] font-black mt-0.5 text-orange-700 whitespace-nowrap">S/ 0.00</h3>
         </div>
 
-        <div class="bg-white border-l-4 border-l-blue-700 border border-slate-200 px-2.5 py-2 rounded-xl shadow-xs">
+        <div class="bg-white border-l-4 border-l-blue-700 border border-slate-200 px-2.5 py-1.5 rounded-xl shadow-xs flex flex-col justify-center">
           <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">2026 VS 2025</p>
           <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
-            <h3 id="kpi-var-monto-25" class="text-xs font-extrabold text-slate-900">+S/ 0</h3>
-            <span id="kpi-var-pct-25" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800">+0.0%</span>
+            <h3 id="kpi-var-monto-25" class="text-xs font-extrabold text-slate-900 whitespace-nowrap">+S/ 0</h3>
+            <span id="kpi-var-pct-25" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800 whitespace-nowrap">+0.0%</span>
           </div>
         </div>
 
-        <div class="bg-white border-l-4 border-l-indigo-600 border border-slate-200 px-2.5 py-2 rounded-xl shadow-xs">
-          <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">2026 VS 2024</p>
-          <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
-            <h3 id="kpi-var-monto-24" class="text-xs font-extrabold text-slate-900">+S/ 0</h3>
-            <span id="kpi-var-pct-24" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800">+0.0%</span>
+        <!-- TARJETA 6 (REEMPLAZADA): COMPARATIVA MES ACTUAL REAL VS PRESUPUESTO DEL MES -->
+        <div class="bg-indigo-50/50 border-l-4 border-l-indigo-600 border border-indigo-200 px-2.5 py-1.5 rounded-xl shadow-xs flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-1">
+            <p id="lbl-mes-vs-ppto" class="text-[9px] text-indigo-950 font-black uppercase tracking-wider truncate">DIC REAL VS PPTO</p>
+            <span id="badge-mes-vs-ppto" class="text-[8px] font-bold text-indigo-800 bg-indigo-100 px-1 py-0.5 rounded truncate">1 - 21 Dic</span>
           </div>
+          <div class="flex items-baseline justify-between gap-1 mt-0.5">
+            <h3 id="kpi-var-monto-ppto-mes" class="text-xs font-extrabold text-slate-900 whitespace-nowrap">+S/ 0</h3>
+            <span id="kpi-var-pct-ppto-mes" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800 whitespace-nowrap">+0.0%</span>
+          </div>
+          <p id="kpi-sub-mes-vs-ppto" class="text-[8.5px] text-indigo-900/80 font-bold mt-0.5 pt-0.5 border-t border-indigo-200/70 truncate">Avance Mes: 0.0%</p>
         </div>
 
-        <!-- TARJETA 7: PRESUPUESTO ACUMULADO A LOS DÍAS DE CARGA REAL -->
-        <div class="bg-rose-50/80 border-l-4 border-l-rose-700 border border-rose-200 px-2.5 py-2 rounded-xl shadow-xs">
+        <!-- TARJETA 7: PRESUPUESTO ACUMULADO + PRESUPUESTO MES COMPLETO -->
+        <div class="bg-rose-50/80 border-l-4 border-l-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-xl shadow-xs flex flex-col justify-between">
           <div class="flex items-center justify-between gap-1">
             <p class="text-[9px] text-rose-950 font-black uppercase tracking-wider">PPTO ACUM.</p>
             <span id="badge-ppto-kpi" class="text-[8px] font-bold text-rose-800 bg-rose-100 px-1 py-0.5 rounded truncate">1 Ene - Hoy</span>
           </div>
           <div class="flex items-baseline justify-between gap-1 mt-0.5">
-            <h3 id="kpi-ppto" class="text-xs xl:text-sm font-black text-rose-800 truncate">S/ 0.00</h3>
-            <span id="kpi-ppto-cumpl" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-900 truncate" title="Venta Real 2026 vs PPTO Acumulado">0%</span>
+            <h3 id="kpi-ppto" class="text-xs xl:text-[13px] font-black text-rose-800 whitespace-nowrap">S/ 0.00</h3>
+            <span id="kpi-ppto-cumpl" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-900 whitespace-nowrap" title="Venta Real 2026 vs PPTO Acumulado">0%</span>
           </div>
+          <p id="kpi-ppto-total-mes" class="text-[8.5px] text-rose-900/85 font-bold mt-0.5 pt-0.5 border-t border-rose-200/70 truncate">Cierre Mes: S/ 0.00</p>
         </div>
 
-        <!-- TARJETA 8: PROYECCIÓN DE CIERRE -->
-        <div class="bg-sky-50/80 border-l-4 border-l-sky-600 border border-sky-200 px-2.5 py-2 rounded-xl shadow-xs">
+        <!-- TARJETA 8: PROYECCIÓN DE CIERRE (SIN RECORTE DE NÚMEROS) -->
+        <div class="bg-sky-50/80 border-l-4 border-l-sky-600 border border-sky-200 px-2.5 py-1.5 rounded-xl shadow-xs flex flex-col justify-between">
           <div class="flex items-center justify-between gap-1">
             <p class="text-[9px] text-sky-950 font-black uppercase tracking-wider">PROYECCIÓN</p>
             <span id="badge-proy-corte" class="text-[8px] font-bold text-sky-800 bg-sky-100 px-1 py-0.5 rounded truncate">Cierre</span>
           </div>
-          <div class="flex items-baseline justify-between gap-1 mt-0.5">
-            <h3 id="kpi-proy-mes" class="text-xs xl:text-sm font-black text-sky-900 truncate">S/ 0.00</h3>
-            <span id="kpi-proy-pct" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-sky-100 text-sky-800 truncate" title="Proyección Cierre vs PPTO Total">0%</span>
+          <h3 id="kpi-proy-mes" class="text-xs xl:text-[13px] font-black mt-0.5 text-sky-900 whitespace-nowrap">S/ 0.00</h3>
+          <div class="mt-0.5 pt-0.5 border-t border-sky-200/70 flex items-center justify-between">
+            <span class="text-[8.5px] text-sky-800/85 font-bold">Alcance:</span>
+            <span id="kpi-proy-pct" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-sky-100 text-sky-800 whitespace-nowrap" title="Proyección Cierre vs PPTO Total">0% PPTO</span>
           </div>
         </div>
       </div>
@@ -1262,16 +1269,9 @@
       document.getElementById('kpi-var-monto-25').innerText = `${dif25 >= 0 ? '+' : ''}S/ ${Math.round(dif25).toLocaleString('es-PE')}`;
       const elPct25 = document.getElementById('kpi-var-pct-25');
       elPct25.innerText = `${pct25 >= 0 ? '+' : ''}${pct25.toFixed(1)}%`;
-      elPct25.className = pct25 >= 0 ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800" : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-800";
+      elPct25.className = pct25 >= 0 ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800 whitespace-nowrap" : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-800 whitespace-nowrap";
 
-      const dif24 = v26 - v24;
-      const pct24 = v24 > 0 ? (dif24 / v24) * 100 : 0;
-      document.getElementById('kpi-var-monto-24').innerText = `${dif24 >= 0 ? '+' : ''}S/ ${Math.round(dif24).toLocaleString('es-PE')}`;
-      const elPct24 = document.getElementById('kpi-var-pct-24');
-      elPct24.innerText = `${pct24 >= 0 ? '+' : ''}${pct24.toFixed(1)}%`;
-      elPct24.className = pct24 >= 0 ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800" : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-800";
-
-      // --- CÁLCULO DE TARJETA 7 (PPTO ACUMULADO A LOS DÍAS CARGADOS) Y TARJETA 8 (PROYECCIÓN DE CIERRE) ---
+      // --- CÁLCULOS DE PRESUPUESTO Y PROYECCIÓN PARA TARJETAS 6, 7 Y 8 ---
       const modeloKpi = await obtenerModelo4Anios(filtroCafe, filtroRes);
       const nombresCortosMes = ["", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Set", "Oct", "Nov", "Dic"];
       const estaFiltrado = (catsCrudasSeleccionadas.size < todasCategoriasCrudas.length) || (prodsResumenSeleccionados.size > 0) || (document.getElementById('filtro-cafeteria').value !== 'TODAS');
@@ -1300,19 +1300,17 @@
         const baseM = modeloKpi.promMes4Y[cod] || 115000;
         const info = mapM26[cod] || { real26: 0, histParcial: 0, histTotal: 0 };
 
-        // Porcentaje de días cargados de este mes respecto al mes completo (ponderado por historia real)
         let shareDiasCargados = 0;
         if (mInt < maxMesGlobal2026) {
-          shareDiasCargados = 1; // Mes completo ya cargado
+          shareDiasCargados = 1;
         } else if (mInt === maxMesGlobal2026) {
           shareDiasCargados = maxDiaGlobal2026 >= diasM
             ? 1
             : ((info.histTotal > 0 && info.histParcial > 0) ? Math.min(1, info.histParcial / info.histTotal) : (maxDiaGlobal2026 / diasM));
         } else {
-          shareDiasCargados = 0; // Mes futuro aún sin días reales cargados
+          shareDiasCargados = 0;
         }
 
-        // Proyección de cierre completo del mes
         let proyCierreM = baseM * (1 + tasaM);
         if (mInt < maxMesGlobal2026 && info.real26 > 0) {
           proyCierreM = info.real26;
@@ -1322,7 +1320,6 @@
             : info.real26 + ((baseM * Math.max(0, 1 - shareDiasCargados)) * (1 + tasaM));
         }
 
-        // Presupuesto total del mes y Presupuesto acumulado a los días reales cargados
         const keyPpto = `${cod}_2026`;
         let pptoTotalM = 0;
         if (pptoGuardadoPorMes[keyPpto] && !estaFiltrado) {
@@ -1334,9 +1331,30 @@
         }
 
         const pptoAcumuladoM = pptoTotalM * shareDiasCargados;
-        return { proyCierreM, pptoTotalM, pptoAcumuladoM, shareDiasCargados };
+        return { real26M: info.real26, proyCierreM, pptoTotalM, pptoAcumuladoM, shareDiasCargados };
       };
 
+      // --- TARJETA 6: COMPARATIVA MES ACTUAL REAL VS PPTO DE ESE MES (Ej. DIC REAL VS PPTO) ---
+      const mRefComparativa = mesVal === 'TODOS' ? maxMesGlobal2026 : parseInt(mesVal, 10);
+      const nomMesComp = nombresCortosMes[mRefComparativa].toUpperCase();
+      const detMesComp = calcularMesDetalle(mRefComparativa);
+
+      const basePptoComparar = mRefComparativa > maxMesGlobal2026 ? detMesComp.pptoTotalM : detMesComp.pptoAcumuladoM;
+      const difMesVsPpto = detMesComp.real26M - basePptoComparar;
+      const pctMesVsPpto = basePptoComparar > 0 ? (difMesVsPpto / basePptoComparar) * 100 : 0;
+      const avanceSobreTotalMes = detMesComp.pptoTotalM > 0 ? (detMesComp.real26M / detMesComp.pptoTotalM) * 100 : 0;
+
+      document.getElementById('lbl-mes-vs-ppto').innerText = `${nomMesComp} REAL VS PPTO`;
+      document.getElementById('badge-mes-vs-ppto').innerText = (mRefComparativa === maxMesGlobal2026) ? `1 - ${maxFechaTexto2026}` : `Mes ${nombresCortosMes[mRefComparativa]}`;
+      document.getElementById('kpi-var-monto-ppto-mes').innerText = `${difMesVsPpto >= 0 ? '+' : ''}S/ ${Math.round(difMesVsPpto).toLocaleString('es-PE')}`;
+      const elPctPptoMes = document.getElementById('kpi-var-pct-ppto-mes');
+      elPctPptoMes.innerText = `${pctMesVsPpto >= 0 ? '+' : ''}${pctMesVsPpto.toFixed(1)}%`;
+      elPctPptoMes.className = pctMesVsPpto >= 0
+        ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800 whitespace-nowrap"
+        : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-800 whitespace-nowrap";
+      document.getElementById('kpi-sub-mes-vs-ppto').innerText = `Avance Meta Mes: ${avanceSobreTotalMes.toFixed(1)}%`;
+
+      // --- TARJETAS 7 (PPTO ACUMULADO + PPTO MES COMPLETO) Y 8 (PROYECCIÓN DE CIERRE) ---
       let pptoAcumMostrar = 0;
       let pptoTotalCierreRef = 0;
       let proyCierreMostrar = 0;
@@ -1344,7 +1362,6 @@
       let badgeProyTexto = "";
 
       if (mesVal === 'TODOS') {
-        // Acumulado YTD (1 Ene - último día real cargado) para PPTO Acumulado, y Cierre Anual 2026 para Proyección
         for (let m = 1; m <= 12; m++) {
           const resM = calcularMesDetalle(m);
           pptoAcumMostrar += resM.pptoAcumuladoM;
@@ -1356,7 +1373,6 @@
       } else {
         const mInt = parseInt(mesVal, 10);
         const resM = calcularMesDetalle(mInt);
-        // Si es un mes futuro con 0 días cargados (ej. Dic cuando la data llega a Nov), muestra el PPTO del mes para referencia
         if (mInt > maxMesGlobal2026) {
           pptoAcumMostrar = resM.pptoTotalM;
           badgePptoTexto = `Meta ${nombresCortosMes[mInt]}`;
@@ -1369,26 +1385,27 @@
         badgeProyTexto = `Cierre ${nombresCortosMes[mInt]}`;
       }
 
-      // % Cumplimiento actual: Ventas Reales 2026 vs PPTO Acumulado a los mismos días
       const cumplRealVsPptoAcum = pptoAcumMostrar > 0 ? (v26 / pptoAcumMostrar) * 100 : 0;
-      // % Alcance proyectado al cierre: Proyección Cierre vs PPTO Total Cierre
       const alcanceProyVsPptoTotal = pptoTotalCierreRef > 0 ? (proyCierreMostrar / pptoTotalCierreRef) * 100 : 0;
 
       document.getElementById('badge-ppto-kpi').innerText = badgePptoTexto;
       document.getElementById('kpi-ppto').innerText = `S/ ${pptoAcumMostrar.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      const etiquetaTotalPpto = mesVal === 'TODOS' ? 'PPTO Anual' : `Mes ${nombresCortosMes[parseInt(mesVal, 10)]}`;
+      document.getElementById('kpi-ppto-total-mes').innerText = `${etiquetaTotalPpto}: S/ ${pptoTotalCierreRef.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
       const elCumpl = document.getElementById('kpi-ppto-cumpl');
       elCumpl.innerText = `${cumplRealVsPptoAcum.toFixed(1)}%`;
       elCumpl.className = cumplRealVsPptoAcum >= 100
-        ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800 truncate"
-        : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-900 truncate";
+        ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800 whitespace-nowrap"
+        : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-900 whitespace-nowrap";
 
       document.getElementById('badge-proy-corte').innerText = badgeProyTexto;
       document.getElementById('kpi-proy-mes').innerText = `S/ ${proyCierreMostrar.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
       const elProyPct = document.getElementById('kpi-proy-pct');
       elProyPct.innerText = `${alcanceProyVsPptoTotal.toFixed(1)}% PPTO`;
       elProyPct.className = alcanceProyVsPptoTotal >= 100
-        ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800 truncate"
-        : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-sky-100 text-sky-800 truncate";
+        ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800 whitespace-nowrap"
+        : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-sky-100 text-sky-800 whitespace-nowrap";
 
       await Promise.all([renderChartLineasMultianual(modeloKpi), actualizarComparativaCategorias()]);
     }
