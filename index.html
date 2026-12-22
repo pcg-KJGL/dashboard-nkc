@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NKC Food Service | Intelligence</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,36 +20,37 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- CABECERA FIJA MINIMALISTA -->
+  <!-- CABECERA FIJA COMPACTA -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
-    <div class="h-1.5 w-full bg-gradient-to-r from-blue-950 via-blue-900 to-orange-500"></div>
-    <div class="px-4 md:px-8 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+    <div class="h-1 w-full bg-gradient-to-r from-blue-950 via-blue-900 to-orange-500"></div>
+    <div class="px-4 md:px-6 py-1.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2">
       
-      <!-- TÍTULO ÚNICO MINIMALISTA -->
-      <div class="flex items-center gap-2.5">
-        <h1 class="text-xl md:text-2xl font-black tracking-tight text-blue-950">NKC FOOD SERVICE</h1>
-        <span class="text-orange-500 font-light text-2xl">|</span>
-        <span class="text-slate-700 font-bold text-xl md:text-2xl tracking-wide">Intelligence</span>
+      <!-- TÍTULO COMPACTO CON INDICADOR DE VERSIÓN -->
+      <div class="flex items-center gap-2">
+        <h1 class="text-lg md:text-xl font-black tracking-tight text-blue-950">NKC FOOD SERVICE</h1>
+        <span class="text-orange-500 font-light text-xl">|</span>
+        <span class="text-slate-700 font-bold text-lg md:text-xl tracking-wide">Intelligence</span>
+        <span class="text-[9px] font-extrabold bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded border border-slate-200">v2.5</span>
       </div>
 
       <!-- PESTAÑAS Y FILTROS GLOBALES -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        <nav class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200/80">
-          <button onclick="cambiarPestana('resumen')" id="tab-resumen" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-950 text-white shadow-xs transition">Resumen Multianual</button>
-          <button onclick="cambiarPestana('productos')" id="tab-productos" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-blue-950 transition">Análisis de Productos</button>
-          <button onclick="cambiarPestana('inteligencia')" id="tab-inteligencia" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-blue-950 transition">Inteligencia & Proyecciones</button>
-          <button onclick="cambiarPestana('auditoria')" id="tab-auditoria" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-blue-950 transition">Cajas & Pagos</button>
+      <div class="flex flex-wrap items-center gap-2">
+        <nav class="bg-slate-100 p-0.5 rounded-xl flex items-center border border-slate-200/80">
+          <button onclick="cambiarPestana('resumen')" id="tab-resumen" class="px-3 py-1 rounded-lg text-xs font-bold bg-blue-950 text-white shadow-xs transition">Resumen Multianual</button>
+          <button onclick="cambiarPestana('productos')" id="tab-productos" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-blue-950 transition">Análisis de Productos</button>
+          <button onclick="cambiarPestana('inteligencia')" id="tab-inteligencia" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-blue-950 transition">Inteligencia & Proyecciones</button>
+          <button onclick="cambiarPestana('auditoria')" id="tab-auditoria" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-blue-950 transition">Cajas & Pagos</button>
         </nav>
 
-        <div class="flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 p-1 rounded-xl">
-          <select id="filtro-cafeteria" onchange="programarActualizacion()" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-blue-950 font-bold outline-none focus:ring-2 focus:ring-orange-500">
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-50 border border-slate-200 p-1 rounded-xl">
+          <select id="filtro-cafeteria" onchange="programarActualizacion()" class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs text-blue-950 font-bold outline-none focus:ring-2 focus:ring-orange-500">
             <option value="TODAS">Todas las Cafeterías</option>
             <option value="TV">Tomás Valle (Cajas 1,3)</option>
             <option value="TALLER">Taller (Cajas 2,4)</option>
           </select>
 
-          <!-- BOTONES DE AÑOS + PPTO: NARANJA = MARCADO, BLANCO = DESMARCADO -->
-          <div class="flex items-center gap-1 bg-slate-200/70 p-1 rounded-lg">
+          <!-- BOTONES DE AÑOS + PPTO -->
+          <div class="flex items-center gap-1 bg-slate-200/70 p-0.5 rounded-lg">
             <span class="text-[10px] font-extrabold text-slate-600 uppercase px-1">Años:</span>
             <button onclick="toggleAnio('2023')" id="btn-yr-2023" class="px-2 py-0.5 text-xs font-bold rounded transition bg-orange-600 text-white border border-orange-600">2023</button>
             <button onclick="toggleAnio('2024')" id="btn-yr-2024" class="px-2 py-0.5 text-xs font-bold rounded transition bg-orange-600 text-white border border-orange-600">2024</button>
@@ -56,7 +60,7 @@
             <button onclick="setAniosPreset('TODOS')" class="px-1.5 py-0.5 text-[10px] text-blue-950 hover:text-orange-600 font-extrabold">Todos</button>
           </div>
 
-          <select id="filtro-mes" onchange="onCambioMesGlobal()" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-blue-950 font-bold outline-none focus:ring-2 focus:ring-orange-500">
+          <select id="filtro-mes" onchange="onCambioMesGlobal()" class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs text-blue-950 font-bold outline-none focus:ring-2 focus:ring-orange-500">
             <option value="TODOS">Todos los Meses</option>
             <option value="01">Enero</option>
             <option value="02">Febrero</option>
@@ -82,72 +86,96 @@
     <p class="text-sm font-bold text-blue-950">Procesando base analítica...</p>
   </div>
 
-  <!-- CONTENEDOR PRINCIPAL -->
-  <div class="px-4 md:px-8 py-5 flex-1 flex flex-col">
+  <!-- CONTENEDOR PRINCIPAL COMPACTO -->
+  <div class="px-4 md:px-6 py-3 flex-1 flex flex-col">
 
     <!-- ==================== PESTAÑA 1: RESUMEN MULTIANUAL ==================== -->
-    <main id="seccion-resumen" class="hidden flex-1 space-y-5">
+    <main id="seccion-resumen" class="hidden flex-1 space-y-3.5">
       
-      <!-- 6 TARJETAS KPIS COMPACTAS CON CORTE DIARIO EXACTO -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
-        <div class="bg-white border-l-4 border-l-purple-600 border border-slate-200 px-3.5 py-2.5 rounded-xl shadow-xs">
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">VENTAS 2023</p>
-            <span id="badge-corte-23" class="text-[9px] font-bold text-purple-800 bg-purple-50 px-1.5 py-0.5 rounded">1 Ene - Hoy</span>
+      <!-- 8 TARJETAS KPIS COMPACTAS: VENTAS (4) + VARIACIONES (2) + PPTO ACUMULADO (1) + PROYECCIÓN CIERRE (1) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+        <div class="bg-white border-l-4 border-l-purple-600 border border-slate-200 px-2.5 py-2 rounded-xl shadow-xs">
+          <div class="flex items-center justify-between gap-1">
+            <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">VENTAS 2023</p>
+            <span id="badge-corte-23" class="text-[8px] font-bold text-purple-800 bg-purple-50 px-1 py-0.5 rounded truncate">1 Ene - Hoy</span>
           </div>
-          <h3 id="kpi-v2023" class="text-base md:text-lg font-black mt-0.5 text-slate-800">S/ 0.00</h3>
+          <h3 id="kpi-v2023" class="text-xs xl:text-sm font-black mt-0.5 text-slate-800 truncate">S/ 0.00</h3>
         </div>
 
-        <div class="bg-white border-l-4 border-l-emerald-600 border border-slate-200 px-3.5 py-2.5 rounded-xl shadow-xs">
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">VENTAS 2024</p>
-            <span id="badge-corte-24" class="text-[9px] font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">1 Ene - Hoy</span>
+        <div class="bg-white border-l-4 border-l-emerald-600 border border-slate-200 px-2.5 py-2 rounded-xl shadow-xs">
+          <div class="flex items-center justify-between gap-1">
+            <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">VENTAS 2024</p>
+            <span id="badge-corte-24" class="text-[8px] font-bold text-emerald-800 bg-emerald-50 px-1 py-0.5 rounded truncate">1 Ene - Hoy</span>
           </div>
-          <h3 id="kpi-v2024" class="text-base md:text-lg font-black mt-0.5 text-slate-800">S/ 0.00</h3>
+          <h3 id="kpi-v2024" class="text-xs xl:text-sm font-black mt-0.5 text-slate-800 truncate">S/ 0.00</h3>
         </div>
 
-        <div class="bg-white border-l-4 border-l-blue-900 border border-slate-200 px-3.5 py-2.5 rounded-xl shadow-xs">
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">VENTAS 2025</p>
-            <span id="badge-corte-25" class="text-[9px] font-bold text-blue-900 bg-blue-50 px-1.5 py-0.5 rounded">1 Ene - Hoy</span>
+        <div class="bg-white border-l-4 border-l-blue-900 border border-slate-200 px-2.5 py-2 rounded-xl shadow-xs">
+          <div class="flex items-center justify-between gap-1">
+            <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">VENTAS 2025</p>
+            <span id="badge-corte-25" class="text-[8px] font-bold text-blue-900 bg-blue-50 px-1 py-0.5 rounded truncate">1 Ene - Hoy</span>
           </div>
-          <h3 id="kpi-v2025" class="text-base md:text-lg font-black mt-0.5 text-slate-800">S/ 0.00</h3>
+          <h3 id="kpi-v2025" class="text-xs xl:text-sm font-black mt-0.5 text-slate-800 truncate">S/ 0.00</h3>
         </div>
 
-        <div class="bg-orange-50/50 border-l-4 border-l-orange-500 border border-orange-200 px-3.5 py-2.5 rounded-xl shadow-xs">
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] text-orange-900 font-black uppercase tracking-wider">VENTAS 2026</p>
-            <span id="badge-corte-26" class="text-[9px] font-bold text-orange-800 bg-orange-100 px-1.5 py-0.5 rounded">1 Ene - Hoy</span>
+        <div class="bg-orange-50/50 border-l-4 border-l-orange-500 border border-orange-200 px-2.5 py-2 rounded-xl shadow-xs">
+          <div class="flex items-center justify-between gap-1">
+            <p class="text-[9px] text-orange-900 font-black uppercase tracking-wider">VENTAS 2026</p>
+            <span id="badge-corte-26" class="text-[8px] font-bold text-orange-800 bg-orange-100 px-1 py-0.5 rounded truncate">1 Ene - Hoy</span>
           </div>
-          <h3 id="kpi-v2026" class="text-base md:text-lg font-black mt-0.5 text-orange-700">S/ 0.00</h3>
+          <h3 id="kpi-v2026" class="text-xs xl:text-sm font-black mt-0.5 text-orange-700 truncate">S/ 0.00</h3>
         </div>
 
-        <div class="bg-white border-l-4 border-l-blue-700 border border-slate-200 px-3.5 py-2.5 rounded-xl shadow-xs">
-          <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">2026 VS 2025</p>
-          <div class="flex items-baseline gap-1.5 mt-0.5">
-            <h3 id="kpi-var-monto-25" class="text-sm md:text-base font-extrabold text-slate-900">+S/ 0</h3>
-            <span id="kpi-var-pct-25" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">+0.0%</span>
+        <div class="bg-white border-l-4 border-l-blue-700 border border-slate-200 px-2.5 py-2 rounded-xl shadow-xs">
+          <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">2026 VS 2025</p>
+          <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
+            <h3 id="kpi-var-monto-25" class="text-xs font-extrabold text-slate-900">+S/ 0</h3>
+            <span id="kpi-var-pct-25" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800">+0.0%</span>
           </div>
         </div>
 
-        <div class="bg-white border-l-4 border-l-indigo-600 border border-slate-200 px-3.5 py-2.5 rounded-xl shadow-xs">
-          <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">2026 VS 2024</p>
-          <div class="flex items-baseline gap-1.5 mt-0.5">
-            <h3 id="kpi-var-monto-24" class="text-sm md:text-base font-extrabold text-slate-900">+S/ 0</h3>
-            <span id="kpi-var-pct-24" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">+0.0%</span>
+        <div class="bg-white border-l-4 border-l-indigo-600 border border-slate-200 px-2.5 py-2 rounded-xl shadow-xs">
+          <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">2026 VS 2024</p>
+          <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
+            <h3 id="kpi-var-monto-24" class="text-xs font-extrabold text-slate-900">+S/ 0</h3>
+            <span id="kpi-var-pct-24" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800">+0.0%</span>
+          </div>
+        </div>
+
+        <!-- TARJETA 7: PRESUPUESTO ACUMULADO A LOS DÍAS DE CARGA REAL -->
+        <div class="bg-rose-50/80 border-l-4 border-l-rose-700 border border-rose-200 px-2.5 py-2 rounded-xl shadow-xs">
+          <div class="flex items-center justify-between gap-1">
+            <p class="text-[9px] text-rose-950 font-black uppercase tracking-wider">PPTO ACUM.</p>
+            <span id="badge-ppto-kpi" class="text-[8px] font-bold text-rose-800 bg-rose-100 px-1 py-0.5 rounded truncate">1 Ene - Hoy</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-1 mt-0.5">
+            <h3 id="kpi-ppto" class="text-xs xl:text-sm font-black text-rose-800 truncate">S/ 0.00</h3>
+            <span id="kpi-ppto-cumpl" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-900 truncate" title="Venta Real 2026 vs PPTO Acumulado">0%</span>
+          </div>
+        </div>
+
+        <!-- TARJETA 8: PROYECCIÓN DE CIERRE -->
+        <div class="bg-sky-50/80 border-l-4 border-l-sky-600 border border-sky-200 px-2.5 py-2 rounded-xl shadow-xs">
+          <div class="flex items-center justify-between gap-1">
+            <p class="text-[9px] text-sky-950 font-black uppercase tracking-wider">PROYECCIÓN</p>
+            <span id="badge-proy-corte" class="text-[8px] font-bold text-sky-800 bg-sky-100 px-1 py-0.5 rounded truncate">Cierre</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-1 mt-0.5">
+            <h3 id="kpi-proy-mes" class="text-xs xl:text-sm font-black text-sky-900 truncate">S/ 0.00</h3>
+            <span id="kpi-proy-pct" class="text-[8px] font-bold px-1 py-0.5 rounded-full bg-sky-100 text-sky-800 truncate" title="Proyección Cierre vs PPTO Total">0%</span>
           </div>
         </div>
       </div>
 
-      <!-- GRÁFICO 1: EVOLUCIÓN MULTIANUAL -->
-      <div class="bg-white border border-slate-200/90 p-5 rounded-2xl shadow-xs">
-        <div class="flex flex-col xl:flex-row xl:items-center justify-between pb-3.5 border-b border-slate-100 gap-3">
-          <h3 id="titulo-grafico-lineas" class="text-lg font-extrabold text-blue-950">Evolución Multianual de Ventas</h3>
+      <!-- GRÁFICO 1: EVOLUCIÓN MULTIANUAL COMPACTO -->
+      <div class="bg-white border border-slate-200/90 p-4 rounded-2xl shadow-xs">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between pb-2.5 border-b border-slate-100 gap-2.5">
+          <h3 id="titulo-grafico-lineas" class="text-base font-extrabold text-blue-950">Evolución Multianual de Ventas</h3>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <!-- 1. Desplegable TODAS las categorías deduplicadas -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- 1. Desplegable Categorías -->
             <div class="relative inline-block text-left">
-              <button onclick="toggleDropdown('dropdown-cat-resumen')" class="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold text-blue-950 flex items-center gap-2 hover:bg-slate-100 transition">
+              <button onclick="toggleDropdown('dropdown-cat-resumen')" class="bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-xl text-xs font-bold text-blue-950 flex items-center gap-1.5 hover:bg-slate-100 transition">
                 <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-900"></i>
                 <span id="label-cat-resumen">Categorías (Todas)</span>
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
@@ -164,9 +192,9 @@
               </div>
             </div>
 
-            <!-- 2. Desplegable Multiselección de Productos -->
+            <!-- 2. Desplegable Productos -->
             <div class="relative inline-block text-left">
-              <button onclick="toggleDropdown('dropdown-prod-resumen')" class="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold text-orange-700 flex items-center gap-2 hover:bg-slate-100 transition">
+              <button onclick="toggleDropdown('dropdown-prod-resumen')" class="bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-xl text-xs font-bold text-orange-700 flex items-center gap-1.5 hover:bg-slate-100 transition">
                 <i data-lucide="package" class="w-3.5 h-3.5 text-orange-500"></i>
                 <span id="label-prod-resumen">Productos (Todos)</span>
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
@@ -186,32 +214,32 @@
               </div>
             </div>
 
-            <!-- LEYENDA LIMPIA: SOLO AÑOS SELECCIONADOS -->
-            <div id="leyenda-lineas" class="flex flex-wrap items-center gap-3 text-xs font-bold"></div>
+            <!-- LEYENDA LIMPIA -->
+            <div id="leyenda-lineas" class="flex flex-wrap items-center gap-2.5 text-xs font-bold"></div>
           </div>
         </div>
 
-        <div class="h-[420px] mt-4">
+        <div class="h-[380px] mt-3">
           <canvas id="chart-lineas"></canvas>
         </div>
         
-        <!-- DIAGNÓSTICO OPERATIVO DINÁMICO SEGÚN AÑOS Y MESES SELECCIONADOS -->
-        <div class="mt-4 p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
-          <i data-lucide="activity" class="w-5 h-5 text-blue-900 mt-0.5 flex-shrink-0"></i>
-          <div class="text-xs md:text-sm text-slate-700 leading-relaxed space-y-1">
+        <!-- DIAGNÓSTICO OPERATIVO -->
+        <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-2.5">
+          <i data-lucide="activity" class="w-4 h-4 text-blue-900 mt-0.5 flex-shrink-0"></i>
+          <div class="text-xs text-slate-700 leading-relaxed space-y-0.5">
             <strong class="text-blue-950 font-bold">Diagnóstico Operativo de la Serie de Tiempo:</strong>
-            <div id="insight-lineas-dinamico" class="space-y-1"></div>
+            <div id="insight-lineas-dinamico" class="space-y-0.5"></div>
           </div>
         </div>
       </div>
 
       <!-- GRÁFICO 2: COMPARATIVA DINÁMICA POR CATEGORÍA -->
-      <div class="bg-white border border-slate-200/90 p-5 rounded-2xl shadow-xs">
-        <div class="flex flex-col xl:flex-row xl:items-center justify-between pb-3.5 border-b border-slate-100 gap-3">
+      <div class="bg-white border border-slate-200/90 p-4 rounded-2xl shadow-xs">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between pb-2.5 border-b border-slate-100 gap-2.5">
           <h3 class="text-base font-extrabold text-blue-950">Comparativa Dinámica por Categoría</h3>
 
           <div class="flex flex-wrap items-center gap-2">
-            <select id="cat-filtro-anios" onchange="actualizarComparativaCategorias()" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-blue-950 font-bold outline-none">
+            <select id="cat-filtro-anios" onchange="actualizarComparativaCategorias()" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-blue-950 font-bold outline-none">
               <option value="2025_2026">2025 vs 2026</option>
               <option value="2024_2026">2024 vs 2026</option>
               <option value="2023_2026">2023 vs 2026</option>
@@ -224,7 +252,7 @@
               <option value="TODOS">Todos los Años (2023-2026)</option>
             </select>
 
-            <select id="cat-filtro-mes" onchange="actualizarComparativaCategorias()" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-blue-950 font-bold outline-none">
+            <select id="cat-filtro-mes" onchange="actualizarComparativaCategorias()" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-blue-950 font-bold outline-none">
               <option value="TODOS">Todos los Meses</option>
               <option value="01">Enero</option>
               <option value="02">Febrero</option>
@@ -242,28 +270,26 @@
           </div>
         </div>
 
-        <div class="h-80 mt-4">
+        <div class="h-76 mt-3">
           <canvas id="chart-categorias-anual"></canvas>
         </div>
 
-        <div class="mt-4 p-3.5 bg-blue-50/60 border border-blue-200 rounded-xl flex items-start gap-3">
-          <i data-lucide="bar-chart-2" class="w-5 h-5 text-blue-900 mt-0.5 flex-shrink-0"></i>
-          <div class="text-xs md:text-sm text-slate-700 leading-relaxed space-y-1 w-full">
+        <div class="mt-3 p-3 bg-blue-50/60 border border-blue-200 rounded-xl flex items-start gap-2.5">
+          <i data-lucide="bar-chart-2" class="w-4 h-4 text-blue-900 mt-0.5 flex-shrink-0"></i>
+          <div class="text-xs text-slate-700 leading-relaxed space-y-0.5 w-full">
             <strong class="text-blue-950 font-bold">Evaluación Comercial por Categorías:</strong>
-            <div id="insight-categorias-dinamico" class="space-y-1"></div>
+            <div id="insight-categorias-dinamico" class="space-y-0.5"></div>
           </div>
         </div>
       </div>
     </main>
 
     <!-- ==================== PESTAÑA 2: ANÁLISIS DE PRODUCTOS ==================== -->
-    <main id="seccion-productos" class="hidden flex-1 space-y-5">
+    <main id="seccion-productos" class="hidden flex-1 space-y-4">
       
-      <!-- 10 PÍLDORAS DE CATEGORÍAS (CON "PLATOS CARTA") -->
       <div class="flex flex-wrap items-center gap-2" id="contenedor-pills-productos"></div>
 
-      <!-- DOS COLUMNAS MATRICIALES CON COLUMNAS DE AÑOS DINÁMICAS -->
-      <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
         <div class="bg-white border border-slate-200/90 p-5 rounded-2xl shadow-xs">
           <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
             <h3 class="text-sm font-extrabold text-blue-950">Top 20: Mayor Rotación (Unidades por Año)</h3>
@@ -291,7 +317,6 @@
         </div>
       </div>
 
-      <!-- CURVA DE PARETO 80/20 AMPLIADA CON TEXTO HORIZONTAL -->
       <div class="bg-white border border-slate-200/90 p-5 rounded-2xl shadow-xs">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
           <h3 class="text-base font-extrabold text-blue-950">Curva de Pareto 80/20 (Concentración de Facturación)</h3>
@@ -302,7 +327,6 @@
         </div>
       </div>
 
-      <!-- EVOLUCIÓN HISTÓRICA DE PRECIOS UNITARIOS CON DESPLEGABLE ÚNICO -->
       <div class="bg-white border border-slate-200/90 p-5 rounded-2xl shadow-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
           <h3 class="text-base font-extrabold text-blue-950">Evolución Histórica de Precios Unitarios (2023 – 2026)</h3>
@@ -332,9 +356,8 @@
     </main>
 
     <!-- ==================== PESTAÑA 3: INTELIGENCIA & PROYECCIONES ==================== -->
-    <main id="seccion-inteligencia" class="hidden flex-1 space-y-5">
+    <main id="seccion-inteligencia" class="hidden flex-1 space-y-4">
       
-      <!-- BARRA DE FILTRO DE CATEGORÍAS PARA LOS 3 GRÁFICOS SUPERIORES -->
       <div class="bg-white border border-slate-200/90 px-5 py-3 rounded-2xl shadow-xs flex flex-wrap items-center justify-between gap-3">
         <h3 class="text-sm font-extrabold text-blue-950">Comportamiento Operativo & Ticket Promedio</h3>
         <div class="relative inline-block text-left">
@@ -356,8 +379,7 @@
         </div>
       </div>
 
-      <!-- 3 GRÁFICOS DINÁMICOS CON COMENTARIOS DE CONTEXTO -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="bg-white border border-slate-200/90 p-5 rounded-2xl shadow-xs">
           <h3 class="text-sm font-extrabold text-blue-950">Mapa de Calor Operativo por Hora</h3>
           <p id="sub-horas-dinamico" class="text-xs text-slate-500 mt-0.5 mb-3 font-medium">Calculando horario pico...</p>
@@ -383,7 +405,6 @@
         </div>
       </div>
 
-      <!-- MARKET BASKET ANALYSIS DINÁMICO -->
       <div class="bg-white border border-slate-200/90 p-5 rounded-2xl shadow-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 mb-3 gap-2">
           <div>
@@ -395,7 +416,6 @@
         <div id="contenedor-market-basket" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-3"></div>
       </div>
 
-      <!-- 5 PROPUESTAS DE COMBOS DINÁMICOS -->
       <div class="bg-white border border-slate-200/90 p-5 rounded-2xl shadow-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-2">
           <div>
@@ -482,7 +502,7 @@
 
           <div class="bg-rose-50/70 border-2 border-rose-400 p-3.5 rounded-xl shadow-2xs">
             <div class="flex items-center justify-between">
-              <label for="input-ppto-manual" class="text-[10px] text-rose-950 font-black uppercase">META PPTO (S/)</label>
+              <label for="input-ppto-manual" class="text-[10px] text-rose-950 font-black uppercase">META PPTO TOTAL (S/)</label>
               <button onclick="resetearPPTOMesActual()" id="btn-reset-ppto" class="hidden text-[9px] text-rose-700 font-bold hover:underline">Restaurar</button>
             </div>
             <div class="flex items-center gap-1 mt-1">
@@ -509,7 +529,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-2">
             <h4 id="titulo-grafico-proyeccion" class="text-sm font-extrabold text-blue-950">Curva Proyectada vs Presupuesto (PPTO)</h4>
             <div class="flex items-center gap-4 text-xs font-bold">
-              <span class="flex items-center gap-1.5 text-blue-950"><span class="w-3 h-3 rounded-full bg-blue-900"></span> Proyección Estadística</span>
+              <span class="flex items-center gap-1.5 text-blue-950"><span class="w-3 h-3 rounded-full bg-blue-900"></span> Real / Proyectado (Punteado = Días Faltantes)</span>
               <span class="flex items-center gap-1.5 text-rose-800"><span class="w-4 h-0.5 border-t-2 border-dashed border-rose-600"></span> Presupuesto / Meta (PPTO)</span>
             </div>
           </div>
@@ -529,8 +549,8 @@
     </main>
 
     <!-- ==================== PESTAÑA 4: CAJAS & PAGOS ==================== -->
-    <main id="seccion-auditoria" class="hidden flex-1 space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <main id="seccion-auditoria" class="hidden flex-1 space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-white border border-slate-200/90 p-5 rounded-2xl shadow-xs">
           <h3 class="text-base font-extrabold text-blue-950 mb-4">Facturación por Caja Física (01 a 04)</h3>
           <div class="h-64">
@@ -618,10 +638,10 @@
     let prodsPrecioSeleccionados = new Set();
     let catsProjSeleccionadas = new Set(diezCategoriasCortas);
 
-    let maxMesGlobal2026 = 11;
-    let maxDiaGlobal2026 = 10;
-    let maxMMDD2026 = 1110;
-    let maxFechaTexto2026 = "10 Nov";
+    let maxMesGlobal2026 = 12;
+    let maxDiaGlobal2026 = 21;
+    let maxMMDD2026 = 1221;
+    let maxFechaTexto2026 = "21 Dic";
     let debounceTimer = null;
 
     window.programarActualizacion = function() {
@@ -670,7 +690,7 @@
         await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
         URL.revokeObjectURL(worker_url);
 
-        const res = await fetch('ventas_nkc.parquet', { cache: 'no-store' });
+        const res = await fetch('ventas_nkc.parquet?t=' + Date.now(), { cache: 'no-store' });
         const buffer = await res.arrayBuffer();
         await db.registerFileBuffer('ventas_nkc.parquet', new Uint8Array(buffer));
         
@@ -739,6 +759,11 @@
           maxDiaGlobal2026 = maxMMDD2026 % 100;
           const nombresM = ["", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Set", "Oct", "Nov", "Dic"];
           maxFechaTexto2026 = `${maxDiaGlobal2026} ${nombresM[maxMesGlobal2026]}`;
+        }
+
+        const selProj = document.getElementById('proj-horizonte');
+        if (selProj && maxMesGlobal2026 === 12) {
+          selProj.value = '12_2026';
         }
 
         await cargarCatalogos();
@@ -1086,7 +1111,6 @@
 
     // ==================== MOTOR MULTIANUAL DE 4 AÑOS CON TASAS ESPECÍFICAS POR MES ====================
     async function obtenerModelo4Anios(filtroCafe, filtroExtraSQL) {
-      // 1. Ventas YTD globales para referencia de meses futuros aún no iniciados en 2026 (ej. Diciembre)
       const qYTD = await conn.query(`
         SELECT 
           SUM(CASE WHEN Anio = '2023' AND MMDD <= ${maxMMDD2026} THEN Venta_Neta ELSE 0 END) as y23,
@@ -1106,7 +1130,6 @@
       const g26_25_ytd = y25 > 0 ? (y26 - y25) / y25 : 0.05;
       const tasaGlobalYTD = (g24_23_ytd * 0.15) + (g25_24_ytd * 0.25) + (g26_25_ytd * 0.60);
 
-      // 2. Ventas mes a mes de los 4 años (incluyendo corte homogéneo para el mes actual incompleto)
       const qMesesDetalle = await conn.query(`
         SELECT Mes,
           SUM(CASE WHEN Anio = '2023' THEN Venta_Neta ELSE 0 END) as m23,
@@ -1143,21 +1166,18 @@
         let promBase = 0;
 
         if (mNum < maxMesGlobal2026) {
-          // Meses cerrados en los 4 años (Ene - Oct)
           g26_25 = m25 > 0 ? clamp((m26 - m25) / m25, -0.35, 0.50) : g26_25_ytd;
           const cagrM = (m23 > 0 && m26 > 0) ? clamp(Math.pow(m26 / m23, 1 / 3) - 1, -0.25, 0.40) : g26_25;
           tasaMes = (g24_23 * 0.15) + (g25_24 * 0.25) + (g26_25 * 0.40) + (cagrM * 0.20);
           const vals = [m23, m24, m25, m26].filter(v => v > 0);
           promBase = vals.length > 0 ? vals.reduce((a, b) => a + b, 0) / vals.length : 115000;
         } else if (mNum === maxMesGlobal2026) {
-          // Mes en curso (Noviembre: comparar días transcurridos 1..10 en los 4 años)
           const p25 = Number(r.p25) || 0;
           g26_25 = p25 > 0 ? clamp((m26 - p25) / p25, -0.35, 0.50) : g26_25_ytd;
           tasaMes = (g24_23 * 0.20) + (g25_24 * 0.30) + (g26_25 * 0.50);
           const vals = [m23, m24, m25].filter(v => v > 0);
           promBase = vals.length > 0 ? vals.reduce((a, b) => a + b, 0) / vals.length : 115000;
         } else {
-          // Mes futuro aún sin registros en 2026 (Diciembre)
           tasaMes = (g24_23 * 0.25) + (g25_24 * 0.35) + (g26_25_ytd * 0.40);
           const vals = [m23, m24, m25].filter(v => v > 0);
           promBase = vals.length > 0 ? vals.reduce((a, b) => a + b, 0) / vals.length : 115000;
@@ -1204,16 +1224,18 @@
       const mesVal = document.getElementById('filtro-mes').value;
 
       let filtroCorteDiario = "";
+      let etiquetaCorteActual = "";
       if (mesVal === 'TODOS') {
         filtroCorteDiario = `AND MMDD <= ${maxMMDD2026}`;
-        const etq = `1 Ene - ${maxFechaTexto2026}`;
-        ['23', '24', '25', '26'].forEach(y => document.getElementById(`badge-corte-${y}`).innerText = etq);
+        etiquetaCorteActual = `1 Ene - ${maxFechaTexto2026}`;
+        ['23', '24', '25', '26'].forEach(y => document.getElementById(`badge-corte-${y}`).innerText = etiquetaCorteActual);
       } else {
         const mesInt = parseInt(mesVal, 10);
         const corteDia = (mesInt === maxMesGlobal2026) ? `AND MMDD <= ${maxMMDD2026}` : '';
         filtroCorteDiario = `AND Mes = '${mesVal}' ${corteDia}`;
-        const etq = (mesInt === maxMesGlobal2026) ? `1 - ${maxFechaTexto2026}` : `Mes ${mesVal}`;
-        ['23', '24', '25', '26'].forEach(y => document.getElementById(`badge-corte-${y}`).innerText = etq);
+        etiquetaCorteActual = (mesInt === maxMesGlobal2026) ? `1 - ${maxFechaTexto2026}` : (mesInt > maxMesGlobal2026 ? `Mes ${mesVal} (0 días)` : `Mes ${mesVal}`);
+        ['23', '24', '25'].forEach(y => document.getElementById(`badge-corte-${y}`).innerText = (mesInt === maxMesGlobal2026) ? `1 - ${maxFechaTexto2026}` : `Mes ${mesVal}`);
+        document.getElementById('badge-corte-26').innerText = etiquetaCorteActual;
       }
 
       const qVentas = await conn.query(`
@@ -1240,20 +1262,139 @@
       document.getElementById('kpi-var-monto-25').innerText = `${dif25 >= 0 ? '+' : ''}S/ ${Math.round(dif25).toLocaleString('es-PE')}`;
       const elPct25 = document.getElementById('kpi-var-pct-25');
       elPct25.innerText = `${pct25 >= 0 ? '+' : ''}${pct25.toFixed(1)}%`;
-      elPct25.className = pct25 >= 0 ? "text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800" : "text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800";
+      elPct25.className = pct25 >= 0 ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800" : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-800";
 
       const dif24 = v26 - v24;
       const pct24 = v24 > 0 ? (dif24 / v24) * 100 : 0;
       document.getElementById('kpi-var-monto-24').innerText = `${dif24 >= 0 ? '+' : ''}S/ ${Math.round(dif24).toLocaleString('es-PE')}`;
       const elPct24 = document.getElementById('kpi-var-pct-24');
       elPct24.innerText = `${pct24 >= 0 ? '+' : ''}${pct24.toFixed(1)}%`;
-      elPct24.className = pct24 >= 0 ? "text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800" : "text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800";
+      elPct24.className = pct24 >= 0 ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800" : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-800";
 
-      await Promise.all([renderChartLineasMultianual(), actualizarComparativaCategorias()]);
+      // --- CÁLCULO DE TARJETA 7 (PPTO ACUMULADO A LOS DÍAS CARGADOS) Y TARJETA 8 (PROYECCIÓN DE CIERRE) ---
+      const modeloKpi = await obtenerModelo4Anios(filtroCafe, filtroRes);
+      const nombresCortosMes = ["", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Set", "Oct", "Nov", "Dic"];
+      const estaFiltrado = (catsCrudasSeleccionadas.size < todasCategoriasCrudas.length) || (prodsResumenSeleccionados.size > 0) || (document.getElementById('filtro-cafeteria').value !== 'TODAS');
+
+      const qTodosMeses26 = await conn.query(`
+        SELECT Mes,
+          SUM(CASE WHEN Anio = '2026' THEN Venta_Neta ELSE 0 END) as real_26,
+          SUM(CASE WHEN Anio IN ('2023','2024','2025') AND MMDD <= ${maxMMDD2026} THEN Venta_Neta ELSE 0 END) as hist_parcial,
+          SUM(CASE WHEN Anio IN ('2023','2024','2025') THEN Venta_Neta ELSE 0 END) as hist_total
+        FROM ventas_mem WHERE ${filtroCafe} ${filtroRes} AND Mes != ''
+        GROUP BY Mes
+      `);
+      const mapM26 = {};
+      qTodosMeses26.toArray().forEach(r => {
+        mapM26[r.Mes] = {
+          real26: Number(r.real_26) || 0,
+          histParcial: Number(r.hist_parcial) || 0,
+          histTotal: Number(r.hist_total) || 0
+        };
+      });
+
+      const calcularMesDetalle = (mInt) => {
+        const cod = String(mInt).padStart(2, '0');
+        const diasM = ['01','03','05','07','08','10','12'].includes(cod) ? 31 : (cod === '02' ? 28 : 30);
+        const tasaM = modeloKpi.tasaPorMes[cod] ?? modeloKpi.tasaGlobalYTD;
+        const baseM = modeloKpi.promMes4Y[cod] || 115000;
+        const info = mapM26[cod] || { real26: 0, histParcial: 0, histTotal: 0 };
+
+        // Porcentaje de días cargados de este mes respecto al mes completo (ponderado por historia real)
+        let shareDiasCargados = 0;
+        if (mInt < maxMesGlobal2026) {
+          shareDiasCargados = 1; // Mes completo ya cargado
+        } else if (mInt === maxMesGlobal2026) {
+          shareDiasCargados = maxDiaGlobal2026 >= diasM
+            ? 1
+            : ((info.histTotal > 0 && info.histParcial > 0) ? Math.min(1, info.histParcial / info.histTotal) : (maxDiaGlobal2026 / diasM));
+        } else {
+          shareDiasCargados = 0; // Mes futuro aún sin días reales cargados
+        }
+
+        // Proyección de cierre completo del mes
+        let proyCierreM = baseM * (1 + tasaM);
+        if (mInt < maxMesGlobal2026 && info.real26 > 0) {
+          proyCierreM = info.real26;
+        } else if (mInt === maxMesGlobal2026 && info.real26 > 0) {
+          proyCierreM = maxDiaGlobal2026 >= diasM
+            ? info.real26
+            : info.real26 + ((baseM * Math.max(0, 1 - shareDiasCargados)) * (1 + tasaM));
+        }
+
+        // Presupuesto total del mes y Presupuesto acumulado a los días reales cargados
+        const keyPpto = `${cod}_2026`;
+        let pptoTotalM = 0;
+        if (pptoGuardadoPorMes[keyPpto] && !estaFiltrado) {
+          pptoTotalM = Number(pptoGuardadoPorMes[keyPpto]);
+        } else if (pptoGuardadoPorMes['ANIO_2027'] && !estaFiltrado) {
+          pptoTotalM = Number(pptoGuardadoPorMes['ANIO_2027']) * modeloKpi.pesosMes4Y[cod];
+        } else {
+          pptoTotalM = baseM * (1 + Math.max(tasaM, 0.05));
+        }
+
+        const pptoAcumuladoM = pptoTotalM * shareDiasCargados;
+        return { proyCierreM, pptoTotalM, pptoAcumuladoM, shareDiasCargados };
+      };
+
+      let pptoAcumMostrar = 0;
+      let pptoTotalCierreRef = 0;
+      let proyCierreMostrar = 0;
+      let badgePptoTexto = "";
+      let badgeProyTexto = "";
+
+      if (mesVal === 'TODOS') {
+        // Acumulado YTD (1 Ene - último día real cargado) para PPTO Acumulado, y Cierre Anual 2026 para Proyección
+        for (let m = 1; m <= 12; m++) {
+          const resM = calcularMesDetalle(m);
+          pptoAcumMostrar += resM.pptoAcumuladoM;
+          pptoTotalCierreRef += resM.pptoTotalM;
+          proyCierreMostrar += resM.proyCierreM;
+        }
+        badgePptoTexto = `1 Ene - ${maxFechaTexto2026}`;
+        badgeProyTexto = "Cierre 2026";
+      } else {
+        const mInt = parseInt(mesVal, 10);
+        const resM = calcularMesDetalle(mInt);
+        // Si es un mes futuro con 0 días cargados (ej. Dic cuando la data llega a Nov), muestra el PPTO del mes para referencia
+        if (mInt > maxMesGlobal2026) {
+          pptoAcumMostrar = resM.pptoTotalM;
+          badgePptoTexto = `Meta ${nombresCortosMes[mInt]}`;
+        } else {
+          pptoAcumMostrar = resM.pptoAcumuladoM;
+          badgePptoTexto = (mInt === maxMesGlobal2026) ? `1 - ${maxFechaTexto2026}` : `Mes ${mesVal}`;
+        }
+        pptoTotalCierreRef = resM.pptoTotalM;
+        proyCierreMostrar = resM.proyCierreM;
+        badgeProyTexto = `Cierre ${nombresCortosMes[mInt]}`;
+      }
+
+      // % Cumplimiento actual: Ventas Reales 2026 vs PPTO Acumulado a los mismos días
+      const cumplRealVsPptoAcum = pptoAcumMostrar > 0 ? (v26 / pptoAcumMostrar) * 100 : 0;
+      // % Alcance proyectado al cierre: Proyección Cierre vs PPTO Total Cierre
+      const alcanceProyVsPptoTotal = pptoTotalCierreRef > 0 ? (proyCierreMostrar / pptoTotalCierreRef) * 100 : 0;
+
+      document.getElementById('badge-ppto-kpi').innerText = badgePptoTexto;
+      document.getElementById('kpi-ppto').innerText = `S/ ${pptoAcumMostrar.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      const elCumpl = document.getElementById('kpi-ppto-cumpl');
+      elCumpl.innerText = `${cumplRealVsPptoAcum.toFixed(1)}%`;
+      elCumpl.className = cumplRealVsPptoAcum >= 100
+        ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800 truncate"
+        : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-rose-100 text-rose-900 truncate";
+
+      document.getElementById('badge-proy-corte').innerText = badgeProyTexto;
+      document.getElementById('kpi-proy-mes').innerText = `S/ ${proyCierreMostrar.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      const elProyPct = document.getElementById('kpi-proy-pct');
+      elProyPct.innerText = `${alcanceProyVsPptoTotal.toFixed(1)}% PPTO`;
+      elProyPct.className = alcanceProyVsPptoTotal >= 100
+        ? "text-[8px] font-bold px-1 py-0.5 rounded-full bg-emerald-100 text-emerald-800 truncate"
+        : "text-[8px] font-bold px-1 py-0.5 rounded-full bg-sky-100 text-sky-800 truncate";
+
+      await Promise.all([renderChartLineasMultianual(modeloKpi), actualizarComparativaCategorias()]);
     }
 
-    // ==================== GRÁFICO 1: CURVA SUAVE + ETIQUETAS SIN SUPERPOSICIÓN + COMENTARIOS GLOBALES ====================
-    async function renderChartLineasMultianual() {
+    // ==================== GRÁFICO 1: DÍAS Y MESES FALTANTES SIEMPRE EN LÍNEA PUNTEADA ====================
+    async function renderChartLineasMultianual(modeloPrecalculado = null) {
       const filtroCafe = sqlCafeteria();
       const filtroMes = sqlMes();
       const filtroRes = sqlFiltroResumen();
@@ -1262,7 +1403,7 @@
       const ctx = document.getElementById('chart-lineas').getContext('2d');
       if (chartLineas) chartLineas.destroy();
 
-      const modelo4Y = await obtenerModelo4Anios(filtroCafe, filtroRes);
+      const modelo4Y = modeloPrecalculado || await obtenerModelo4Anios(filtroCafe, filtroRes);
       const mesesNom = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
       const isMonthly = (mesVal === 'TODOS');
 
@@ -1300,13 +1441,13 @@
 
         const realParcialMesActual = m26[codMesActual] || 0;
         const avgHistMesActual = modelo4Y.promMes4Y[codMesActual] || 115000;
-        const tasaNov4Y = modelo4Y.tasaPorMes[codMesActual] || modelo4Y.tasaGlobalYTD;
+        const tasaMesAct4Y = modelo4Y.tasaPorMes[codMesActual] || modelo4Y.tasaGlobalYTD;
         const shareDiasTranscurridos = (mHistTotal3Y[codMesActual] > 0 && mHistParcial[codMesActual] > 0)
           ? (mHistParcial[codMesActual] / mHistTotal3Y[codMesActual])
           : fraccionMes;
 
-        const remanenteHistorico = avgHistMesActual * (1 - shareDiasTranscurridos);
-        const cierreProyMesActual = realParcialMesActual + (remanenteHistorico * (1 + tasaNov4Y));
+        const remanenteHistorico = avgHistMesActual * Math.max(0, 1 - shareDiasTranscurridos);
+        const cierreProyMesActual = realParcialMesActual + (remanenteHistorico * (1 + tasaMesAct4Y));
 
         const d26 = mesesNom.map((_, i) => {
           const mNum = i + 1;
@@ -1335,7 +1476,6 @@
             : pptoAnualTotal * modelo4Y.pesosMes4Y[cod];
         });
 
-        // Alineación inteligente para evitar choques entre 2026 y 2025
         const align26 = (ctx) => {
           const v6 = d26[ctx.dataIndex] || 0;
           const v5 = d25[ctx.dataIndex] || 0;
@@ -1346,6 +1486,8 @@
           const v5 = d25[ctx.dataIndex] || 0;
           return (aniosActivos.includes('2026') && v5 > v6) ? 'top' : 'bottom';
         };
+
+        const idxInicioPunteadoMes = fraccionMes < 1 ? Math.max(0, idxMesActual - 1) : idxMesActual;
 
         if (aniosActivos.includes('2026')) {
           leyenda.innerHTML += `<span class="flex items-center gap-1.5 text-orange-600 font-extrabold"><span class="w-3 h-3 rounded-full bg-orange-600"></span> 2026</span>`;
@@ -1359,10 +1501,10 @@
             fill: true,
             spanGaps: false,
             segment: {
-              borderDash: (ctx) => ctx.p0DataIndex >= (idxMesActual - 1) ? [6, 5] : undefined,
-              borderColor: (ctx) => ctx.p0DataIndex >= (idxMesActual - 1) ? '#f97316' : '#ea580c'
+              borderDash: (ctx) => ctx.p0DataIndex >= idxInicioPunteadoMes ? [6, 5] : undefined,
+              borderColor: (ctx) => ctx.p0DataIndex >= idxInicioPunteadoMes ? '#f97316' : '#ea580c'
             },
-            pointBackgroundColor: (ctx) => ctx.dataIndex >= idxMesActual ? '#ffffff' : '#ea580c',
+            pointBackgroundColor: (ctx) => (ctx.dataIndex > idxMesActual || (ctx.dataIndex === idxMesActual && fraccionMes < 1)) ? '#ffffff' : '#ea580c',
             pointBorderColor: '#ea580c',
             pointBorderWidth: 2,
             pointRadius: 4,
@@ -1378,7 +1520,8 @@
               padding: { top: 1.5, bottom: 1.5, left: 3.5, right: 3.5 },
               formatter: (v, ctx) => {
                 if (!v) return '';
-                return ctx.dataIndex >= idxMesActual ? `Proy: ${(v/1000).toFixed(1)}k` : `${(v/1000).toFixed(1)}k`;
+                const esProy = ctx.dataIndex > idxMesActual || (ctx.dataIndex === idxMesActual && fraccionMes < 1);
+                return esProy ? `Proy: ${(v/1000).toFixed(1)}k` : `${(v/1000).toFixed(1)}k`;
               },
               color: '#c2410c',
               font: { weight: '800', size: 9 }
@@ -1524,7 +1667,7 @@
         });
 
       } else {
-        // VISTA DIARIA DE UN MES SELECCIONADO (CON ETIQUETAS PILL-BADGE SIN SUPERPOSICIÓN)
+        // ==================== VISTA DIARIA: DÍAS FALTANTES SIEMPRE EN LÍNEA PUNTEADA ====================
         const mesInt = parseInt(mesVal, 10);
         const nombreMesActivo = document.getElementById('filtro-mes').selectedOptions[0].text;
         const numDias = ['01','03','05','07','08','10','12'].includes(mesVal) ? 31 : (mesVal === '02' ? 28 : 30);
@@ -1541,11 +1684,16 @@
         `;
         const res = (await conn.query(q)).toArray();
         const m23 = {}, m24 = {}, m25 = {}, m26 = {};
+        let maxDiaConVentaRealEnEsteMes = 0;
         res.forEach(r => {
           m23[r.Dia] = Number(r.v23)||0;
           m24[r.Dia] = Number(r.v24)||0;
           m25[r.Dia] = Number(r.v25)||0;
           m26[r.Dia] = Number(r.v26)||0;
+          if (m26[r.Dia] > 0) {
+            const dInt = parseInt(r.Dia, 10);
+            if (dInt > maxDiaConVentaRealEnEsteMes) maxDiaConVentaRealEnEsteMes = dInt;
+          }
         });
 
         const d23 = labelsDias.map((_, i) => m23[String(i + 1).padStart(2, '0')] || null);
@@ -1559,7 +1707,9 @@
         });
 
         const tasaMesEspecifica = modelo4Y.tasaPorMes[mesVal] ?? modelo4Y.tasaGlobalYTD;
-        const diaCorte = (mesInt === maxMesGlobal2026) ? maxDiaGlobal2026 : (mesInt < maxMesGlobal2026 ? numDias : 0);
+        const diaCorte = (mesInt < maxMesGlobal2026)
+          ? numDias
+          : (mesInt === maxMesGlobal2026 ? Math.max(maxDiaGlobal2026, maxDiaConVentaRealEnEsteMes) : 0);
 
         let sumaRealPrev = 0, sumaHistPrev = 0;
         for (let i = 0; i < diaCorte; i++) {
@@ -1588,7 +1738,6 @@
 
         const dPPTO = avgHistDia.map(v => totalPPTOMes * (v / (sumaHistMes || 1)));
 
-        // Identificar año líder en cada día para que la etiqueta del año superior nunca choque con otra curva
         const serieRef = aniosActivos.includes('2026') ? d26Unified : (aniosActivos.includes('2025') ? d25 : (aniosActivos.includes('2024') ? d24 : d23));
         let maxDiaIdx = 0, maxDiaVal = -1;
         serieRef.forEach((v, idx) => { if (v > maxDiaVal) { maxDiaVal = v; maxDiaIdx = idx; } });
@@ -1618,16 +1767,19 @@
             label: '2026',
             data: d26Unified,
             borderColor: '#ea580c',
-            backgroundColor: 'rgba(234, 88, 12, 0.08)',
+            backgroundColor: 'rgba(234, 88, 12, 0.07)',
             borderWidth: 3,
+            borderDash: diaCorte === 0 ? [6, 5] : undefined,
             tension: 0.35,
             fill: true,
             spanGaps: false,
             segment: {
-              borderDash: (ctx) => diaCorte > 0 && ctx.p0DataIndex >= (diaCorte - 1) ? [5, 5] : undefined
+              borderDash: (ctx) => (diaCorte === 0 || ctx.p0DataIndex >= (diaCorte - 1)) ? [6, 5] : undefined,
+              borderColor: (ctx) => (diaCorte === 0 || ctx.p0DataIndex >= (diaCorte - 1)) ? '#f97316' : '#ea580c'
             },
             pointBackgroundColor: (ctx) => ctx.dataIndex >= diaCorte ? '#ffffff' : '#ea580c',
             pointBorderColor: '#ea580c',
+            pointBorderWidth: 2,
             pointRadius: 3.5,
             datalabels: pillLabelStyle('#fed7aa', '#c2410c', d26Unified, 'top')
           });
@@ -1676,6 +1828,7 @@
           });
         }
 
+        const cierreProyMesSel = d26Unified.reduce((acc, v) => acc + (v || 0), 0);
         generarComentarioSerieDinamico(
           { '2023': d23, '2024': d24, '2025': d25, '2026': d26Unified },
           labelsDias,
@@ -1683,7 +1836,8 @@
           nombreMesActivo,
           tasaMesEspecifica,
           sumaRealPrev,
-          0
+          cierreProyMesSel,
+          diaCorte
         );
 
         chartLineas = new Chart(ctx, {
@@ -1693,7 +1847,20 @@
             responsive: true,
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
-            plugins: { legend: { display: false } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const val = Number(ctx.raw || 0);
+                    if (ctx.dataset.label === '2026' && ctx.dataIndex >= diaCorte) {
+                      return `2026 (Proyectado): S/ ${val.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                    }
+                    return `${ctx.dataset.label}: S/ ${val.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                  }
+                }
+              }
+            },
             scales: {
               x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 9.5, weight: '600' } } },
               y: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', callback: v => `S/ ${(v/1000).toFixed(1)}k` }, grace: '18%' }
@@ -1703,11 +1870,13 @@
       }
     }
 
-    // ==================== COMENTARIOS DINÁMICOS EVALUANDO TODOS LOS AÑOS Y MESES SELECCIONADOS ====================
-    function generarComentarioSerieDinamico(seriesMap, labels, isMonthly, contextoPeriodo, tasaPeriodo, realParcialNov, cierreProyNov) {
+    // ==================== COMENTARIOS DINÁMICOS ====================
+    function generarComentarioSerieDinamico(seriesMap, labels, isMonthly, contextoPeriodo, tasaPeriodo, realParcialMes, cierreProyMes, diaCorte = -1) {
       const activos = [...aniosActivos].sort();
       const el = document.getElementById('insight-lineas-dinamico');
       const tituloPeriodo = isMonthly ? 'el consolidado anual' : `el mes de <strong>${contextoPeriodo}</strong>`;
+      const nombresMesesLista = ["", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      const nomMesCurso = nombresMesesLista[maxMesGlobal2026] || 'mes actual';
 
       const statsAnio = (yr) => {
         const arr = seriesMap[yr] || [];
@@ -1723,7 +1892,6 @@
         return { yr, maxV, maxL, minV, minL, sum, prom: cnt > 0 ? sum / cnt : 0, arr };
       };
 
-      // Encontrar el pico máximo absoluto y valle mínimo absoluto ENTRE TODOS LOS AÑOS MARCADOS
       let globalMaxV = -1, globalMaxLabel = "", globalMaxYr = "";
       let globalMinV = 999999999, globalMinLabel = "", globalMinYr = "";
       activos.forEach(yr => {
@@ -1732,22 +1900,23 @@
         if (s.minV < globalMinV && s.minV > 0) { globalMinV = s.minV; globalMinLabel = s.minL; globalMinYr = yr; }
       });
 
-      // CASO 1: SOLO 1 AÑO SELECCIONADO
       if (activos.length === 1) {
         const s = statsAnio(activos[0]);
-        const extra2026 = (s.yr === '2026' && isMonthly && realParcialNov > 0)
-          ? `En noviembre se registran <strong>S/ ${realParcialNov.toLocaleString('es-PE', {maximumFractionDigits:0})}</strong> reales al ${maxFechaTexto2026}, proyectándose un cierre mensual de <strong>S/ ${Math.round(cierreProyNov).toLocaleString('es-PE')}</strong>.`
-          : `El promedio de facturación neta en ${tituloPeriodo} se ubica en <strong>S/ ${Math.round(s.prom).toLocaleString('es-PE')}</strong> por ${isMonthly ? 'mes' : 'día'}.`;
+        let extra2026 = `El promedio en ${tituloPeriodo} se ubica en <strong>S/ ${Math.round(s.prom).toLocaleString('es-PE')}</strong> por ${isMonthly ? 'mes' : 'día'}.`;
+        if (s.yr === '2026' && !isMonthly && diaCorte === 0) {
+          extra2026 = `Mes futuro sin registros reales aún (línea punteada): se proyecta un cierre de <strong>S/ ${Math.round(cierreProyMes).toLocaleString('es-PE')}</strong> basado en la estacionalidad de 4 años.`;
+        } else if (s.yr === '2026' && realParcialMes > 0 && cierreProyMes > realParcialMes) {
+          extra2026 = `Con <strong>S/ ${realParcialMes.toLocaleString('es-PE', {maximumFractionDigits:0})}</strong> reales al ${maxFechaTexto2026}, los días restantes punteados proyectan un cierre de <strong>S/ ${Math.round(cierreProyMes).toLocaleString('es-PE')}</strong> en ${isMonthly ? nomMesCurso : contextoPeriodo}.`;
+        }
 
         el.innerHTML = `
-          <p>• <strong>Desempeño Individual (${s.yr} — ${isMonthly ? 'Anual' : contextoPeriodo}):</strong> Acumulado de <strong>S/ ${s.sum.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong> netos.</p>
-          <p>• <strong>Extremos Operativos (${s.yr}):</strong> Pico máximo en <strong>${s.maxL}</strong> (<strong>S/ ${s.maxV > 0 ? s.maxV.toLocaleString('es-PE', {minimumFractionDigits: 2}) : '0.00'}</strong>) y valle mínimo en <strong>${s.minL}</strong> (<strong>S/ ${s.minV < 999999999 ? s.minV.toLocaleString('es-PE', {minimumFractionDigits: 2}) : '0.00'}</strong>).</p>
+          <p>• <strong>Desempeño (${s.yr} — ${isMonthly ? 'Anual' : contextoPeriodo}):</strong> Total ${!isMonthly && s.yr === '2026' && diaCorte < labels.length ? 'proyectado' : 'acumulado'} de <strong>S/ ${s.sum.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong> netos.</p>
+          <p>• <strong>Extremos (${s.yr}):</strong> Pico máximo en <strong>${s.maxL}</strong> (<strong>S/ ${s.maxV > 0 ? s.maxV.toLocaleString('es-PE', {minimumFractionDigits: 2}) : '0.00'}</strong>) y valle mínimo en <strong>${s.minL}</strong> (<strong>S/ ${s.minV < 999999999 ? s.minV.toLocaleString('es-PE', {minimumFractionDigits: 2}) : '0.00'}</strong>).</p>
           <p>• <strong>Ritmo Operativo:</strong> ${extra2026}</p>
         `;
         return;
       }
 
-      // CASO 2: EXACTAMENTE 2 AÑOS SELECCIONADOS
       if (activos.length === 2) {
         const s1 = statsAnio(activos[0]);
         const s2 = statsAnio(activos[1]);
@@ -1771,7 +1940,6 @@
         return;
       }
 
-      // CASO 3: 3 O 4 AÑOS SELECCIONADOS
       const statsTodos = activos.map(yr => statsAnio(yr));
       const primero = statsTodos[0];
       const ultimo = statsTodos[statsTodos.length - 1];
@@ -1785,11 +1953,11 @@
       el.innerHTML = `
         <p>• <strong>Evolución en ${tituloPeriodo} (${activos.join(' – ')}):</strong> ${resumenTotales} (variación ${primero.yr}→${ultimo.yr}: <strong>${varPunta >= 0 ? '+' : ''}${varPunta.toFixed(1)}%</strong>).</p>
         <p>• <strong>Pico Máximo Absoluto:</strong> Registrado el <strong>${globalMaxLabel}</strong> en <strong>${globalMaxYr}</strong> con <strong>S/ ${globalMaxV.toLocaleString('es-PE', {minimumFractionDigits: 2})}</strong> netos (valle mínimo: <strong>${globalMinLabel}</strong> en <strong>${globalMinYr}</strong> con <strong>S/ ${globalMinV.toLocaleString('es-PE', {minimumFractionDigits: 2})}</strong>).${detallePicoReciente}</p>
-        <p>• <strong>Tendencia Específica (${isMonthly ? 'Anual' : contextoPeriodo}):</strong> Variación multianual ponderada del <strong>${tasaPeriodo >= 0 ? '+' : ''}${(tasaPeriodo*100).toFixed(1)}%</strong>${ultimo.yr === '2026' && isMonthly && realParcialNov > 0 ? `; cierre proyectado de noviembre en <strong>S/ ${Math.round(cierreProyNov).toLocaleString('es-PE')}</strong> con avance real al ${maxFechaTexto2026}.` : '.'}</p>
+        <p>• <strong>Tendencia Específica (${isMonthly ? 'Anual' : contextoPeriodo}):</strong> Variación multianual ponderada del <strong>${tasaPeriodo >= 0 ? '+' : ''}${(tasaPeriodo*100).toFixed(1)}%</strong>${ultimo.yr === '2026' && realParcialMes > 0 && cierreProyMes > realParcialMes ? `; cierre proyectado de ${isMonthly ? nomMesCurso : contextoPeriodo} en <strong>S/ ${Math.round(cierreProyMes).toLocaleString('es-PE')}</strong> con avance real al ${maxFechaTexto2026}.` : '.'}</p>
       `;
     }
 
-    // ==================== COMPARATIVA POR CATEGORÍA CON COMENTARIOS DINÁMICOS ====================
+    // ==================== COMPARATIVA POR CATEGORÍA ====================
     async function actualizarComparativaCategorias() {
       const filtroCafe = sqlCafeteria();
       const modoAnios = document.getElementById('cat-filtro-anios').value;
@@ -1941,7 +2109,7 @@
 
     window.actualizarComparativaCategorias = actualizarComparativaCategorias;
 
-    // ==================== PESTAÑA 2: MATRICES TOP 20 CON COLUMNAS DINÁMICAS POR AÑO ====================
+    // ==================== PESTAÑA 2: MATRICES TOP 20 ====================
     async function renderProductosMatriz() {
       const filtroCafe = sqlCafeteria();
       const filtroMes = sqlMes();
@@ -2435,7 +2603,7 @@
       `).join('');
     }
 
-    // ==================== MÓDULO PREDICTIVO CON CRECIMIENTO ESPECÍFICO POR MES Y DÍA (4 AÑOS) ====================
+    // ==================== MÓDULO PREDICTIVO CON DÍAS FALTANTES EN LÍNEA PUNTEADA ====================
     window.calcularProyecciones = async function() {
       const filtroCafe = sqlCafeteria();
       const horizonte = document.getElementById('proj-horizonte').value;
@@ -2456,6 +2624,7 @@
       let tasaEfectiva = 0;
       let sustentoHTML = "";
       let esVistaAnual = (horizonte === 'ANIO_2027');
+      let limiteDiaRealProj = 0;
 
       const nombresM = { '01': 'Enero', '02': 'Febrero', '03': 'Marzo', '04': 'Abril', '05': 'Mayo', '06': 'Junio', '07': 'Julio', '08': 'Agosto', '09': 'Septiembre', '10': 'Octubre', '11': 'Noviembre', '12': 'Diciembre' };
       const inputPpto = document.getElementById('input-ppto-manual');
@@ -2465,12 +2634,12 @@
       if (esVistaAnual) {
         labels = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
         divisorMeta = 12;
+        limiteDiaRealProj = 0;
         document.getElementById('titulo-grafico-proyeccion').innerText = "Curva Proyectada vs Presupuesto (Año 2027 — Tasa Específica por Mes)";
 
         const pesosMensuales = labels.map((_, i) => modelo4Y.promMes4Y[String(i + 1).padStart(2, '0')] || 115000);
         baseHistorica = pesosMensuales.reduce((a, b) => a + b, 0);
 
-        // Cada mes de 2027 se proyecta con SU PROPIA tasa de crecimiento interanual de 4 años
         let minTasaMes = 999, maxTasaMes = -999, mesMinNom = "", mesMaxNom = "";
         serieProyectada = labels.map((nomM, i) => {
           const cod = String(i + 1).padStart(2, '0');
@@ -2526,13 +2695,11 @@
 
         const whereP = mesCod === 'BIM' ? "AND Mes IN ('11', '12')" : `AND Mes = '${mesCod}'`;
         
-        // Tasa de crecimiento específica de ESE mes exacto en los 4 años
         const tasaMesBase = mesCod === 'BIM'
           ? (((modelo4Y.tasaPorMes['11'] || 0) + (modelo4Y.tasaPorMes['12'] || 0)) / 2)
           : (modelo4Y.tasaPorMes[mesCod] ?? modelo4Y.tasaGlobalYTD);
         const tasaAplicada = tasaMesBase + ajusteEscenario;
 
-        // Obtener histórico día por día de ESE mes en los 4 años
         const qDiasHist = await conn.query(`
           SELECT Dia, AVG(tot) as prom_dia FROM (
             SELECT Anio, Dia, SUM(Venta_Neta) as tot
@@ -2553,22 +2720,35 @@
         serieProyectada = pesosDiarios.map(v => v * (1 + tasaAplicada));
         proyectadoTotal = serieProyectada.reduce((a, b) => a + b, 0);
 
-        if (horizonte === '11_2026' && maxMesGlobal2026 === 11) {
-          const qRealNov = await conn.query(`
+        if (anioObj === '2026' && mesCod !== 'BIM' && parseInt(mesCod, 10) <= maxMesGlobal2026) {
+          const qRealMes = await conn.query(`
             SELECT Dia, SUM(Venta_Neta) as v_real
-            FROM ventas_mem WHERE ${filtroCafe} AND Anio = '2026' AND Mes = '11' ${whereCat}
+            FROM ventas_mem WHERE ${filtroCafe} AND Anio = '2026' AND Mes = '${mesCod}' ${whereCat}
             GROUP BY Dia
           `);
-          const mapRealNov = {};
-          qRealNov.toArray().forEach(r => { mapRealNov[r.Dia] = Number(r.v_real) || 0; });
+          const mapRealMes = {};
+          let maxDiaConVenta = 0;
+          qRealMes.toArray().forEach(r => {
+            const val = Number(r.v_real) || 0;
+            mapRealMes[r.Dia] = val;
+            if (val > 0) {
+              const dInt = parseInt(r.Dia, 10);
+              if (dInt > maxDiaConVenta) maxDiaConVenta = dInt;
+            }
+          });
+          limiteDiaRealProj = parseInt(mesCod, 10) < maxMesGlobal2026 ? numDias : Math.max(maxDiaGlobal2026, maxDiaConVenta);
 
           serieProyectada = labels.map((_, i) => {
             const dNum = i + 1;
             const codD = String(dNum).padStart(2, '0');
-            if (dNum <= maxDiaGlobal2026 && mapRealNov[codD] > 0) return mapRealNov[codD];
+            if (dNum <= limiteDiaRealProj && mapRealMes[codD] > 0) return mapRealMes[codD];
             return pesosDiarios[i] * (1 + tasaAplicada);
           });
           proyectadoTotal = serieProyectada.reduce((a, b) => a + b, 0);
+        } else if (anioObj === '2026' && mesCod === 'BIM') {
+          limiteDiaRealProj = maxMesGlobal2026 === 11 ? maxDiaGlobal2026 : (maxMesGlobal2026 === 12 ? 30 + maxDiaGlobal2026 : 0);
+        } else {
+          limiteDiaRealProj = 0;
         }
 
         tasaEfectiva = baseHistorica > 0 ? (proyectadoTotal - baseHistorica) / baseHistorica : tasaAplicada;
@@ -2627,10 +2807,16 @@
               borderColor: '#1e3a8a',
               backgroundColor: 'rgba(30, 58, 138, 0.08)',
               borderWidth: 2.8,
+              borderDash: limiteDiaRealProj === 0 ? [6, 5] : undefined,
               tension: 0.35,
               fill: true,
-              pointRadius: esVistaAnual ? 4.5 : 2.5,
-              pointBackgroundColor: '#1e3a8a',
+              segment: {
+                borderDash: (ctx) => (limiteDiaRealProj === 0 || ctx.p0DataIndex >= (limiteDiaRealProj - 1)) ? [6, 5] : undefined
+              },
+              pointRadius: esVistaAnual ? 4.5 : 3,
+              pointBackgroundColor: (ctx) => ctx.dataIndex >= limiteDiaRealProj ? '#ffffff' : '#1e3a8a',
+              pointBorderColor: '#1e3a8a',
+              pointBorderWidth: 2,
               datalabels: {
                 display: (ctx) => esVistaAnual ? true : (ctx.dataIndex % 4 === 0 || ctx.dataIndex === labels.length - 1),
                 align: 'bottom',
@@ -2681,7 +2867,13 @@
             legend: { display: false },
             tooltip: {
               callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: S/ ${Number(ctx.raw).toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`
+                label: (ctx) => {
+                  const val = Number(ctx.raw || 0);
+                  if (ctx.datasetIndex === 0 && ctx.dataIndex >= limiteDiaRealProj) {
+                    return `Proyectado: S/ ${val.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                  }
+                  return `${ctx.dataset.label}: S/ ${val.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                }
               }
             }
           },
@@ -2884,11 +3076,11 @@
       ['resumen', 'productos', 'inteligencia', 'auditoria'].forEach(id => {
         document.getElementById(`seccion-${id}`).classList.add('hidden');
         const btn = document.getElementById(`tab-${id}`);
-        btn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-blue-950 transition";
+        btn.className = "px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-blue-950 transition";
       });
       document.getElementById(`seccion-${p}`).classList.remove('hidden');
       const activo = document.getElementById(`tab-${p}`);
-      activo.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-950 text-white shadow-xs transition";
+      activo.className = "px-3 py-1 rounded-lg text-xs font-bold bg-blue-950 text-white shadow-xs transition";
 
       setTimeout(() => {
         window.dispatchEvent(new Event('resize'));
